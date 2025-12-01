@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF TOOLS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <header>
+            <h1>PDF TOOLS</h1>
+            <p>MERGE • SPLIT • COMPRESS • CONVERT</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="switchTab('merge')">MERGE</button>
+            <button class="tab-btn" onclick="switchTab('split')">SPLIT</button>
+            <button class="tab-btn" onclick="switchTab('compress')">COMPRESS</button>
+            <button class="tab-btn" onclick="switchTab('convert')">IMG &rarr; PDF</button>
+        </nav>
+
+        <div class="content-area">
+            
+            <div id="merge" class="tab-content active">
+                <h2>MERGE PDFS</h2>
+                <form id="mergeForm">
+                    <label class="file-label">
+                        CHOOSE FILES
+                        <input type="file" name="files" multiple accept=".pdf" required>
+                    </label>
+                    <button type="submit" class="action-btn">PROCESS MERGE</button>
+                </form>
+            </div>
+
+            <div id="split" class="tab-content">
+                <h2>SPLIT PDF</h2>
+                <form id="splitForm">
+                    <label class="file-label">
+                        CHOOSE FILE
+                        <input type="file" name="file" accept=".pdf" required>
+                    </label>
+                    <input type="text" name="range" placeholder="PAGE RANGE (E.G. 1-3)" class="text-input" required>
+                    <button type="submit" class="action-btn">PROCESS SPLIT</button>
+                </form>
+            </div>
+
+            <div id="compress" class="tab-content">
+                <h2>COMPRESS PDF</h2>
+                <form id="compressForm">
+                    <label class="file-label">
+                        CHOOSE FILE
+                        <input type="file" name="file" accept=".pdf" required>
+                    </label>
+                    <button type="submit" class="action-btn">PROCESS COMPRESS</button>
+                </form>
+            </div>
+
+            <div id="convert" class="tab-content">
+                <h2>IMAGE TO PDF</h2>
+                <form id="convertForm">
+                    <label class="file-label">
+                        CHOOSE IMAGES
+                        <input type="file" name="files" multiple accept="image/*" required>
+                    </label>
+                    <button type="submit" class="action-btn">PROCESS CONVERT</button>
+                </form>
+            </div>
+
+        </div>
+
+        <div id="status-bar" class="status-bar">READY</div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

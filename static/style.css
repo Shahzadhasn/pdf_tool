@@ -1,0 +1,106 @@
+/* RESET & BASE */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* CONTAINER */
+.main-wrapper {
+    width: 100%;
+    max-width: 600px;
+    border: 2px solid #fff;
+    padding: 20px;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    border-bottom: 2px solid #fff;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+header h1 { font-size: 2.5rem; letter-spacing: 2px; }
+header p { font-size: 0.8rem; margin-top: 5px; }
+
+/* TABS */
+.tabs {
+    display: flex;
+    border-bottom: 2px solid #fff;
+    margin-bottom: 20px;
+}
+.tab-btn {
+    flex: 1;
+    background: #000;
+    color: #fff;
+    border: none;
+    border-right: 1px solid #fff;
+    padding: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.tab-btn:last-child { border-right: none; }
+.tab-btn:hover { background: #222; }
+.tab-btn.active {
+    background: #fff;
+    color: #000;
+}
+
+/* CONTENT */
+.tab-content { display: none; text-align: center; }
+.tab-content.active { display: block; }
+.tab-content h2 { margin-bottom: 20px; text-decoration: underline; }
+
+/* FORMS */
+form { display: flex; flex-direction: column; gap: 15px; }
+
+.file-label {
+    border: 1px dashed #fff;
+    padding: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.file-label:hover { background: #222; }
+input[type="file"] { display: none; }
+
+.text-input {
+    background: #000;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 10px;
+    font-family: inherit;
+    text-align: center;
+}
+
+.action-btn {
+    background: #fff;
+    color: #000;
+    border: 2px solid #fff;
+    padding: 15px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.2s;
+}
+.action-btn:hover {
+    background: #000;
+    color: #fff;
+}
+.action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* STATUS */
+.status-bar {
+    margin-top: 20px;
+    border-top: 1px dotted #fff;
+    padding-top: 10px;
+    text-align: center;
+    font-size: 0.9rem;
+}

@@ -1,0 +1,5 @@
+uploads/
+downloads/
+__pycache__/
+*.pyc
+venv/
